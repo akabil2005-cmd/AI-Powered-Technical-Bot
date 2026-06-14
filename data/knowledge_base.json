@@ -1,0 +1,393 @@
+{
+  "items": [
+    {
+      
+          "id": "kb-001",
+          "question": "What is Groq and how does it work?",
+          "answer": "Groq is a cloud AI inference platform that provides extremely fast inference for large language models. It uses custom LPU (Language Processing Unit) hardware to deliver low-latency responses. Groq supports models like Llama 3 70B via an OpenAI-compatible API at api.groq.com. You send chat messages and receive completions with minimal delay."
+        },
+        {
+          "id": "kb-002",
+          "question": "How do I get a Groq API key?",
+          "answer": "Create a Groq API key at console.groq.com/keys. Sign in or register, then create a new API key. Set it as the environment variable GROQ_API_KEY so your application can authenticate with the Groq API."
+        },
+        {
+          "id": "kb-003",
+          "question": "What is RAG and semantic search?",
+          "answer": "RAG (Retrieval Augmented Generation) combines retrieval of relevant documents with a language model to answer questions. Semantic search uses embeddings—vector representations of text—and cosine similarity to find content that matches the meaning of a query, not just keywords. When similarity is high, the model uses retrieved context; when low, it may use web search instead."
+        },
+        {
+          "id": "kb-004",
+          "question": "What is cosine similarity?",
+          "answer": "Cosine similarity measures how similar two vectors are by the angle between them. Formula: (A·B) / (||A|| ||B||). It ranges from -1 to 1; 1 means identical direction (max similarity), 0 means orthogonal, -1 means opposite. It is commonly used in RAG to rank retrieved chunks by relevance to the query embedding."
+        },
+        {
+          "id": "kb-005",
+          "question": "How does this Q&A bot choose between knowledge base and web search?",
+          "answer": "The bot embeds your question and compares it to precomputed embeddings of the knowledge base using cosine similarity. If the best match is above a similarity threshold (0.72 by default), it uses that context and the LLM answers from the knowledge base. If below the threshold, it calls DuckDuckGo web search, passes the search results as context, and the LLM synthesizes an answer from the web."
+        },
+        {
+          "id": "kb-006",
+          "question": "What models does Groq support?",
+          "answer": "Groq supports Llama 3 70B (llama3-70b-8192 and llama-3.3-70b-versatile), Llama 3 8B, Llama 3.1 8B Instant, and other models. Check the Groq models documentation for the full list. The 70B models are best for complex Q&A and reasoning."
+        },
+        {
+          "id": "kb-007",
+          "question": "What is an embedding in NLP?",
+          "answer": "An embedding is a dense vector representation of text that captures semantic meaning. Similar texts have similar vectors. Models like sentence-transformers (e.g., all-MiniLM-L6-v2) convert sentences into fixed-size vectors (e.g., 384 dimensions) used for semantic search, clustering, and RAG."
+        },
+      
+      
+        {
+          "id": "kb-008",
+          "question": "What is FastAPI and why is it used in AI applications?",
+          "answer": "FastAPI is a modern Python web framework for building APIs quickly with automatic validation, async support, and Swagger documentation. It is widely used in AI applications because it provides high performance, easy integration with machine learning models, and automatic API documentation."
+        },
+        {
+          "id": "kb-009",
+          "question": "Why is FastAPI preferred over Flask in this project?",
+          "answer": "FastAPI is preferred because it supports asynchronous operations, faster request handling, automatic data validation using Pydantic, and built-in interactive API documentation. Flask is simpler but requires more manual setup for validation and async features."
+        },
+        {
+          "id": "kb-010",
+          "question": "What is FAISS and why is it used in semantic search?",
+          "answer": "FAISS (Facebook AI Similarity Search) is a library developed by Meta for efficient similarity search and clustering of dense vectors. It is used in semantic search because it can quickly retrieve nearest vectors from large embedding databases."
+        },
+        {
+          "id": "kb-011",
+          "question": "How does FAISS improve retrieval speed?",
+          "answer": "FAISS improves retrieval speed by indexing vectors in optimized data structures and performing nearest neighbor search efficiently instead of comparing every vector one by one."
+        },
+        {
+          "id": "kb-012",
+          "question": "What is sentence-transformers all-MiniLM-L6-v2?",
+          "answer": "all-MiniLM-L6-v2 is a lightweight sentence embedding model from sentence-transformers that converts text into 384-dimensional vectors. It is commonly used because it is fast, small, and produces good semantic representations."
+        },
+        {
+          "id": "kb-013",
+          "question": "Why are embeddings generated before similarity search?",
+          "answer": "Embeddings are generated first because text must be converted into numerical vectors before similarity can be measured mathematically using cosine similarity or nearest neighbor search."
+        },
+        {
+          "id": "kb-014",
+          "question": "What is an LLM in this project?",
+          "answer": "LLM stands for Large Language Model. In this project, the LLM generates natural language answers using retrieved context from either the knowledge base or web search."
+        },
+        {
+          "id": "kb-015",
+          "question": "What role does Groq play in this chatbot?",
+          "answer": "Groq provides the inference engine for running large language models quickly. It receives prompts, processes them using supported models like Llama 3, and returns responses with low latency."
+        },
+        {
+          "id": "kb-016",
+          "question": "What is Llama 3 70B and why is it used?",
+          "answer": "Llama 3 70B is a large language model with 70 billion parameters developed by Meta. It is used because it provides strong reasoning, better contextual understanding, and high-quality responses."
+        },
+        {
+          "id": "kb-017",
+          "question": "What is API latency?",
+          "answer": "API latency is the time taken between sending a request and receiving a response. Lower latency improves chatbot responsiveness."
+        },
+        {
+          "id": "kb-018",
+          "question": "What is hallucination in AI chatbots?",
+          "answer": "Hallucination occurs when a language model generates incorrect or fabricated information that sounds confident but is not supported by actual data."
+        },
+        {
+          "id": "kb-019",
+          "question": "How does RAG reduce hallucination?",
+          "answer": "RAG reduces hallucination by providing retrieved factual context before generation, so the model answers based on external information instead of relying only on internal training knowledge."
+        },
+        {
+          "id": "kb-020",
+          "question": "What is a similarity threshold in semantic search?",
+          "answer": "A similarity threshold is the minimum cosine similarity score required to accept a knowledge base match. If similarity is below the threshold, another retrieval method such as web search is used."
+        },
+        {
+          "id": "kb-021",
+          "question": "Why is 0.72 used as similarity threshold?",
+          "answer": "0.72 is chosen experimentally because it balances precision and recall, ensuring relevant matches are selected without too many false positives."
+        },
+        {
+          "id": "kb-022",
+          "question": "What is DuckDuckGo search used for in this project?",
+          "answer": "DuckDuckGo search is used when no strong semantic match is found in the knowledge base, allowing the chatbot to retrieve external information from the web."
+        },
+        {
+          "id": "kb-023",
+          "question": "Why are precomputed embeddings stored?",
+          "answer": "Precomputed embeddings are stored to avoid generating vectors repeatedly for every request, improving speed and reducing computation."
+        },
+        {
+          "id": "kb-024",
+          "question": "What is vector dimensionality?",
+          "answer": "Vector dimensionality is the number of numerical values in an embedding. For example, all-MiniLM-L6-v2 produces 384-dimensional vectors."
+        },
+        {
+          "id": "kb-025",
+          "question": "What happens when the chatbot receives a user query?",
+          "answer": "The chatbot embeds the query, compares it with stored embeddings, selects the best match, checks similarity threshold, retrieves context, sends prompt to LLM, and returns generated answer."
+        },
+        {
+          "id": "kb-026",
+          "question": "Why is JSON used as the knowledge base format?",
+          "answer": "JSON is lightweight, easy to parse, human-readable, and works well for storing structured question-answer pairs."
+        },
+        {
+          "id": "kb-027",
+          "question": "What is prompt engineering in this chatbot?",
+          "answer": "Prompt engineering is the process of designing the input given to the LLM so it produces accurate, concise, and context-aware answers."
+        },
+      
+    {
+      "id": "kb-028",
+      "question": "What is the difference between stack and heap memory?",
+      "answer": "Stack memory stores local variables and function calls in a fixed order and is automatically managed. Heap memory stores dynamically allocated data and must be manually managed or garbage collected."
+    },
+    {
+      "id": "kb-029",
+      "question": "What is time complexity?",
+      "answer": "Time complexity measures how the running time of an algorithm grows as input size increases, commonly expressed using Big O notation."
+    },
+    {
+      "id": "kb-030",
+      "question": "What is space complexity?",
+      "answer": "Space complexity measures how much extra memory an algorithm requires relative to input size."
+    },
+    {
+      "id": "kb-031",
+      "question": "What is Big O notation?",
+      "answer": "Big O notation describes the upper bound of algorithm growth rate and helps compare efficiency."
+    },
+    {
+      "id": "kb-032",
+      "question": "What is the difference between array and linked list?",
+      "answer": "Arrays store contiguous elements with fixed indexing, while linked lists store nodes connected by pointers with dynamic size."
+    },
+    {
+      "id": "kb-033",
+      "question": "What is recursion?",
+      "answer": "Recursion is a technique where a function calls itself until a base condition is met."
+    },
+    {
+      "id": "kb-034",
+      "question": "What is dynamic programming?",
+      "answer": "Dynamic programming solves complex problems by storing solutions to overlapping subproblems."
+    },
+    {
+      "id": "kb-035",
+      "question": "What is the difference between BFS and DFS?",
+      "answer": "BFS explores level by level using a queue, while DFS explores depth-first using stack or recursion."
+    },
+    {
+      "id": "kb-036",
+      "question": "What is a hash table?",
+      "answer": "A hash table stores key-value pairs using a hash function for fast lookup."
+    },
+    {
+      "id": "kb-037",
+      "question": "What is collision in hashing?",
+      "answer": "Collision occurs when two keys generate the same hash index."
+    },
+    {
+      "id": "kb-038",
+      "question": "What is binary search?",
+      "answer": "Binary search repeatedly divides a sorted array to find a target in O(log n) time."
+    },
+    {
+      "id": "kb-039",
+      "question": "What is merge sort?",
+      "answer": "Merge sort divides an array into halves, sorts them recursively, and merges them."
+    },
+    {
+      "id": "kb-040",
+      "question": "What is quick sort?",
+      "answer": "Quick sort selects a pivot and partitions elements around it recursively."
+    },
+    {
+      "id": "kb-041",
+      "question": "What is a deadlock?",
+      "answer": "Deadlock occurs when processes wait indefinitely for resources held by each other."
+    },
+    {
+      "id": "kb-042",
+      "question": "What is multithreading?",
+      "answer": "Multithreading allows multiple threads to execute concurrently within a process."
+    },
+    {
+      "id": "kb-043",
+      "question": "What is a process?",
+      "answer": "A process is an independent executing program with its own memory space."
+    },
+    {
+      "id": "kb-044",
+      "question": "What is the difference between process and thread?",
+      "answer": "Processes have separate memory, while threads share memory within the same process."
+    },
+    {
+      "id": "kb-045",
+      "question": "What is object-oriented programming?",
+      "answer": "OOP is a programming paradigm based on objects containing data and behavior."
+    },
+    {
+      "id": "kb-046",
+      "question": "What are the four pillars of OOP?",
+      "answer": "Encapsulation, abstraction, inheritance, and polymorphism."
+    },
+    {
+      "id": "kb-047",
+      "question": "What is polymorphism?",
+      "answer": "Polymorphism allows one interface to represent multiple implementations."
+    },
+    {
+      "id": "kb-048",
+      "question": "What is inheritance?",
+      "answer": "Inheritance allows a class to acquire properties from another class."
+    },
+    {
+      "id": "kb-049",
+      "question": "What is abstraction?",
+      "answer": "Abstraction hides implementation details and shows only essential features."
+    },
+    {
+      "id": "kb-050",
+      "question": "What is encapsulation?",
+      "answer": "Encapsulation binds data and methods together while restricting direct access."
+    },
+    {
+      "id": "kb-051",
+      "question": "What is SQL join?",
+      "answer": "SQL join combines rows from multiple tables using related columns."
+    },
+    {
+      "id": "kb-052",
+      "question": "What is normalization?",
+      "answer": "Normalization organizes database tables to reduce redundancy."
+    },
+    {
+      "id": "kb-053",
+      "question": "What is indexing in databases?",
+      "answer": "Indexing improves query speed by creating searchable structures."
+    },
+    {
+      "id": "kb-054",
+      "question": "What is ACID in databases?",
+      "answer": "ACID stands for Atomicity, Consistency, Isolation, Durability."
+    },
+    {
+      "id": "kb-055",
+      "question": "What is REST API?",
+      "answer": "REST API is an architectural style using HTTP methods for communication."
+    },
+    {
+      "id": "kb-056",
+      "question": "What is HTTP status code 404?",
+      "answer": "404 means requested resource not found."
+    },
+    {
+      "id": "kb-057",
+      "question": "What is HTTP status code 500?",
+      "answer": "500 means internal server error."
+    },
+    {
+      "id": "kb-058",
+      "question": "What is caching?",
+      "answer": "Caching stores frequently used data temporarily for faster access."
+    },
+    {
+      "id": "kb-059",
+      "question": "What is load balancing?",
+      "answer": "Load balancing distributes traffic across multiple servers."
+    },
+    {
+      "id": "kb-060",
+      "question": "What is DNS?",
+      "answer": "DNS converts domain names into IP addresses."
+    },
+    {
+      "id": "kb-061",
+      "question": "What is TCP?",
+      "answer": "TCP is a reliable transport protocol ensuring ordered delivery."
+    },
+    {
+      "id": "kb-062",
+      "question": "What is UDP?",
+      "answer": "UDP is a fast transport protocol without guaranteed delivery."
+    },
+    {
+      "id": "kb-063",
+      "question": "What is a compiler?",
+      "answer": "A compiler converts source code into machine code before execution."
+    },
+    {
+      "id": "kb-064",
+      "question": "What is an interpreter?",
+      "answer": "An interpreter executes code line by line."
+    },
+    {
+      "id": "kb-065",
+      "question": "What is garbage collection?",
+      "answer": "Garbage collection automatically frees unused memory."
+    },
+    {
+      "id": "kb-066",
+      "question": "What is a semaphore?",
+      "answer": "A semaphore controls access to shared resources in concurrent systems."
+    },
+    {
+      "id": "kb-067",
+      "question": "What is virtual memory?",
+      "answer": "Virtual memory extends RAM using disk space."
+    },
+    {
+      "id": "kb-068",
+      "question": "What is paging?",
+      "answer": "Paging divides memory into fixed-size pages."
+    },
+    {
+      "id": "kb-069",
+      "question": "What is a race condition?",
+      "answer": "Race condition occurs when multiple threads access shared data unpredictably."
+    },
+    {
+      "id": "kb-070",
+      "question": "What is CAP theorem?",
+      "answer": "CAP theorem states distributed systems can guarantee only two of consistency, availability, and partition tolerance."
+    },
+    {
+      "id": "kb-071",
+      "question": "What is sharding?",
+      "answer": "Sharding splits a database into smaller independent parts."
+    },
+    {
+      "id": "kb-072",
+      "question": "What is microservice architecture?",
+      "answer": "Microservices split applications into independent deployable services."
+    },
+    {
+      "id": "kb-073",
+      "question": "What is monolithic architecture?",
+      "answer": "Monolithic architecture combines all components into one application."
+    },
+    {
+      "id": "kb-074",
+      "question": "What is Docker container?",
+      "answer": "A Docker container packages application code with dependencies."
+    },
+    {
+      "id": "kb-075",
+      "question": "What is Kubernetes?",
+      "answer": "Kubernetes automates deployment and scaling of containers."
+    },
+    {
+      "id": "kb-076",
+      "question": "What is CI/CD?",
+      "answer": "CI/CD automates code integration, testing, and deployment."
+    },
+    {
+      "id": "kb-077",
+      "question": "What is authentication vs authorization?",
+      "answer": "Authentication verifies identity, authorization controls permissions."
+    }
+  ]
+}

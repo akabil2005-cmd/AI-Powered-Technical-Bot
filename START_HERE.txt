@@ -1,0 +1,49 @@
+================================================================================
+  Q&A BOT — HOW TO RUN (no errors)
+================================================================================
+
+If you see "Invalid API Key" in the chat:
+  - Get a NEW key from https://console.groq.com/keys (create or regenerate).
+  - Open the .env file in this folder (D:\mp\mp) and set one line:
+        GROQ_API_KEY=gsk_your_actual_key_here
+  - No spaces, no quotes. Save the file and restart the server (Ctrl+C then .\run.ps1).
+
+================================================================================
+
+IMPORTANT: The project folder is  D:\mp\mp   (with "mp" twice).
+          Do NOT run commands from  D:\mp  — that causes "No module named 'backend'".
+
+--------------------------------------------------------------------------------
+OPTION A — One command (easiest)
+--------------------------------------------------------------------------------
+1. Open PowerShell.
+2. Go to the project folder:
+      cd D:\mp\mp
+3. Run the app:
+      .\run.ps1
+
+   If you get "script execution disabled", run this once:
+      Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   Then run  .\run.ps1  again.
+
+4. Open browser:  http://localhost:8000
+
+--------------------------------------------------------------------------------
+OPTION B — Manual steps
+--------------------------------------------------------------------------------
+1. Open PowerShell.
+2. Go to project folder:
+      cd D:\mp\mp
+3. Activate virtual environment (you should see (venv) in the prompt):
+      .\venv\Scripts\Activate.ps1
+4. Start the server:
+      uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+5. Open browser:  http://localhost:8000
+
+--------------------------------------------------------------------------------
+If you get "No module named 'backend'"
+--------------------------------------------------------------------------------
+You are in the wrong folder. You must be in  D:\mp\mp  (the folder that contains
+the "backend" and "frontend" folders). Run:  cd D:\mp\mp
+
+================================================================================

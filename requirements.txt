@@ -1,0 +1,17 @@
+# Groq inference (Llama 3 70B)
+groq>=0.4.0
+
+# RAG: sentence embeddings + cosine similarity
+sentence-transformers>=2.2.0
+numpy>=1.24.0
+faiss-cpu>=1.7.4
+
+# Web search fallback (ddgs is the new package name; duckduckgo-search is deprecated)
+ddgs>=9.0.0
+
+# Backend
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# Env
+python-dotenv>=1.0.0

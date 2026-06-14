@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q&A Bot — RAG + Groq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <h1 class="logo">Q&A Bot</h1>
+        <p class="tagline">Semantic RAG · Llama 3 70B · Web fallback</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="chat-container">
+        <div id="messages" class="messages" role="log" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <p>Ask anything. Answers use the knowledge base when relevant, or the web when similarity is low.</p>
+          </div>
+        </div>
+        <form id="form" class="form" novalidate>
+          <textarea
+            id="input"
+            class="input"
+            placeholder="Type your question…"
+            rows="1"
+            maxlength="2000"
+            required
+          ></textarea>
+          <button type="submit" id="submit" class="submit" aria-label="Send">
+            <span class="submit-text">Send</span>
+            <span class="submit-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        <div class="speech-line" aria-live="polite">
+          <span class="speech-label">Latest speech:</span>
+          <span id="speechText" class="speech-text">—</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Powered by Groq · Llama 3 70B</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
